@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "dgSpecHash": "ogg2xcUFsVs=",
+  "success": true,
+  "projectFilePath": "D:\\Data\\OneDrive\\Repos\\config-server\\config-server.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kbasu\\.nuget\\packages\\azure.core\\1.51.1\\azure.core.1.51.1.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\azure.extensions.aspnetcore.configuration.secrets\\1.5.0\\azure.extensions.aspnetcore.configuration.secrets.1.5.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\azure.identity\\1.18.0\\azure.identity.1.18.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\azure.security.keyvault.secrets\\4.9.0\\azure.security.keyvault.secrets.4.9.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.0\\microsoft.aspnetcore.openapi.10.0.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\10.0.2\\microsoft.bcl.asyncinterfaces.10.0.2.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.identity.client\\4.78.0\\microsoft.identity.client.4.78.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.identity.client.extensions.msal\\4.78.0\\microsoft.identity.client.extensions.msal.4.78.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.14.0\\microsoft.identitymodel.abstractions.8.14.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\scalar.aspnetcore\\2.2.0\\scalar.aspnetcore.2.2.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\steeltoe.common\\4.0.0\\steeltoe.common.4.0.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\steeltoe.configuration.abstractions\\4.0.0\\steeltoe.configuration.abstractions.4.0.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\steeltoe.configuration.placeholder\\4.0.0\\steeltoe.configuration.placeholder.4.0.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\system.clientmodel\\1.9.0\\system.clientmodel.1.9.0.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\system.memory.data\\10.0.1\\system.memory.data.10.0.1.nupkg.sha512",
+    "C:\\Users\\kbasu\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.5.0\\system.security.cryptography.protecteddata.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}

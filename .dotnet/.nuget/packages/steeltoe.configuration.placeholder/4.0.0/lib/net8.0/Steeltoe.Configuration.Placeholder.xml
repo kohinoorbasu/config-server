@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Steeltoe.Configuration.Placeholder</name>
+    </assembly>
+    <members>
+        <member name="M:Steeltoe.Configuration.Placeholder.PlaceholderConfigurationBuilderExtensions.AddPlaceholderResolver(Microsoft.Extensions.Configuration.IConfigurationBuilder)">
+            <summary>
+            Adds a configuration source to the <see cref="T:Microsoft.Extensions.Configuration.ConfigurationBuilder" /> that substitutes placeholders in configuration values.
+            <para>
+            This method replaces all the existing <see cref="T:Microsoft.Extensions.Configuration.IConfigurationSource" />s contained in the builder, taking ownership of them. The newly added source
+            then provides placeholder substitution of values stored in its inner configuration (built from the pre-existing sources). Typically, you will want to
+            add this configuration source as the last one, so that placeholder substitution is applied to all configuration values.
+            </para>
+            </summary>
+            <param name="builder">
+            The <see cref="T:Microsoft.Extensions.Configuration.IConfigurationBuilder" /> to add configuration to.
+            </param>
+            <returns>
+            The incoming <paramref name="builder" /> so that additional calls can be chained.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Configuration.Placeholder.PlaceholderConfigurationBuilderExtensions.AddPlaceholderResolver(Microsoft.Extensions.Configuration.IConfigurationBuilder,Microsoft.Extensions.Logging.ILoggerFactory)">
+            <summary>
+            Adds a configuration source to the <see cref="T:Microsoft.Extensions.Configuration.ConfigurationBuilder" /> that substitutes placeholders in configuration values.
+            <para>
+            This method replaces all the existing <see cref="T:Microsoft.Extensions.Configuration.IConfigurationSource" />s contained in the builder, taking ownership of them. The newly added source
+            then provides placeholder substitution of values stored in its inner configuration (built from the pre-existing sources). Typically, you will want to
+            add this configuration source as the last one, so that placeholder substitution is applied to all configuration values.
+            </para>
+            </summary>
+            <param name="builder">
+            The <see cref="T:Microsoft.Extensions.Configuration.IConfigurationBuilder" /> to add configuration to.
+            </param>
+            <param name="loggerFactory">
+            Used for internal logging. Pass <see cref="F:Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance" /> to disable logging.
+            </param>
+            <returns>
+            The incoming <paramref name="builder" /> so that additional calls can be chained.
+            </returns>
+        </member>
+        <member name="T:Steeltoe.Configuration.Placeholder.PlaceholderConfigurationProvider.__LogReplacementStruct">
+            <summary> This API supports the logging infrastructure and is not intended to be used directly from your code. It is subject to change in the future. </summary>
+        </member>
+        <member name="T:Steeltoe.Configuration.Placeholder.PropertyPlaceholderHelper">
+            <summary>
+            Utility class for working with configuration values that have placeholders in them. A placeholder takes the form of:
+            <code><![CDATA[
+            ${path:to:key?default_if_not_present}
+            ]]></code>
+            <para>
+            Note: This was "inspired" by the Spring class
+            <c>
+            PropertyPlaceholderHelper
+            </c>
+            .
+            </para>
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Configuration.Placeholder.PropertyPlaceholderHelper.ResolvePlaceholders(System.String,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Replaces all placeholders of the form: <code><![CDATA[
+            ${path:to:key?default_if_not_present}
+            ]]></code> with the corresponding value from the
+            supplied <see cref="T:Microsoft.Extensions.Configuration.IConfiguration" />.
+            </summary>
+            <param name="text">
+            A string that can contain a mix of literal text and (recursive) placeholder references.
+            </param>
+            <param name="configuration">
+            The configuration used for finding replacement values.
+            </param>
+            <returns>
+            The incoming text, with all placeholders replaced inline. Unknown placeholders remain as-is.
+            </returns>
+        </member>
+    </members>
+</doc>

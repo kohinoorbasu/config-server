@@ -1,0 +1,512 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Steeltoe.Common</name>
+    </assembly>
+    <members>
+        <member name="T:Steeltoe.Common.ApplicationInstanceInfo">
+            <inheritdoc />
+        </member>
+        <member name="P:Steeltoe.Common.ApplicationInstanceInfo.ApplicationName">
+            <inheritdoc />
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.EnumExtensions.ToSnakeCaseString``1(``0,Steeltoe.Common.CasingConventions.SnakeCaseStyle)">
+            <summary>
+            Converts a pascal-cased enum member to its snake-case string representation.
+            </summary>
+            <typeparam name="TEnum">
+            The enumeration type.
+            </typeparam>
+            <param name="value">
+            The enumeration member to convert.
+            </param>
+            <param name="style">
+            The output style.
+            </param>
+        </member>
+        <member name="T:Steeltoe.Common.CasingConventions.SnakeCaseAllCapsEnumMemberJsonConverter">
+            <summary>
+            Converts between pascal-cased enum members and their snake-case-all-caps string representation.
+            <example>
+            <code><![CDATA[
+            HealthStatus.OutOfService <-> OUT_OF_SERVICE
+            ]]></code>
+            </example>
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseAllCapsEnumMemberJsonConverter.CanConvert(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseAllCapsEnumMemberJsonConverter.CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc />
+        </member>
+        <member name="T:Steeltoe.Common.CasingConventions.SnakeCaseEnumConverter`1">
+            <summary>
+            Converts between pascal-cased enum members and their snake-case string representation.
+            </summary>
+            <typeparam name="TEnum">
+            The enumeration type.
+            </typeparam>
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseEnumConverter`1.#ctor(Steeltoe.Common.CasingConventions.SnakeCaseStyle)">
+            <summary>
+            Converts between pascal-cased enum members and their snake-case string representation.
+            </summary>
+            <typeparam name="TEnum">
+            The enumeration type.
+            </typeparam>
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseEnumConverter`1.CanConvert(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseEnumConverter`1.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc />
+        </member>
+        <member name="M:Steeltoe.Common.CasingConventions.SnakeCaseEnumConverter`1.Write(System.Text.Json.Utf8JsonWriter,`0,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc />
+        </member>
+        <member name="T:Steeltoe.Common.CasingConventions.SnakeCaseStyle">
+            <summary>
+            Defines styles for text conversion to snake-case naming convention.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.CasingConventions.SnakeCaseStyle.AllCaps">
+            <summary>
+            Indicates all characters uppercase, for example: OUT_OF_SERVICE.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.CasingConventions.SnakeCaseStyle.NoCaps">
+            <summary>
+            Indicates all characters lowercase, for example: out_of_service.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.Configuration.SpringApplicationSettings">
+            <summary>
+            Fallback configuration settings that describe this application.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Configuration.SpringApplicationSettings.Name">
+            <summary>
+            Gets or sets the name of this application.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.Discovery.DiscoveryClientHostedService">
+            <summary>
+            Calls <see cref="M:Steeltoe.Common.Discovery.IDiscoveryClient.ShutdownAsync(System.Threading.CancellationToken)" /> when the app is being stopped.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.Discovery.IDiscoveryClient">
+            <summary>
+            Provides access to remote service instances using a discovery server.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IDiscoveryClient.Description">
+            <summary>
+            Gets a human-readable description of this discovery client.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.Discovery.IDiscoveryClient.GetLocalServiceInstance">
+            <summary>
+            Gets information used to register the local service instance (this app) to the discovery server.
+            </summary>
+            <returns>
+            The service instance that represents this app, or <c>null</c> when unavailable.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Common.Discovery.IDiscoveryClient.GetServiceIdsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all registered service IDs from the discovery server.
+            </summary>
+            <param name="cancellationToken">
+            The token to monitor for cancellation requests.
+            </param>
+            <returns>
+            The list of service IDs.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Common.Discovery.IDiscoveryClient.GetInstancesAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets all service instances associated with the specified service ID from the discovery server.
+            </summary>
+            <param name="serviceId">
+            The ID of the service to lookup.
+            </param>
+            <param name="cancellationToken">
+            The token to monitor for cancellation requests.
+            </param>
+            <returns>
+            The list of remote service instances.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Common.Discovery.IDiscoveryClient.ShutdownAsync(System.Threading.CancellationToken)">
+            <summary>
+            Deregisters the local service (this app) from the discovery server.
+            </summary>
+            <remarks>
+            This method exists for two reasons, instead of just reusing <see cref="T:System.IAsyncDisposable" />. The first reason is that this method enables
+            cancellation. The second reason is more complicated. Deregistration typically requires to send an HTTP request to the discovery server. When using
+            `IHttpClientFactory`, it requires the IoC container to obtain an <see cref="T:System.Net.Http.HttpClient" />. But that fails when the container is being disposed.
+            Deregistration must be performed earlier. That's why implementations should register `DiscoveryClientHostedService` in the IoC container, which is a
+            hosted service that performs deregistration (by calling this method) when the app is terminating. At that time, the IoC container is still
+            accessible.
+            </remarks>
+            <param name="cancellationToken">
+            The token to monitor for cancellation requests.
+            </param>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.ServiceId">
+            <summary>
+            Gets the service ID as registered by the discovery client.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.Host">
+            <summary>
+            Gets the hostname of the registered service instance.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.Port">
+            <summary>
+            Gets the port of the registered service instance.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.IsSecure">
+            <summary>
+            Gets a value indicating whether the scheme of the registered service instance is https.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.Uri">
+            <summary>
+            Gets the resolved address of the registered service instance.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Discovery.IServiceInstance.Metadata">
+            <summary>
+            Gets the key/value metadata associated with this service instance.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.InstanceAccessor">
+            <summary>
+            Provides reflection-based access to the members of an object instance.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.PackageResolver">
+            <summary>
+            Dynamically loads <see cref="T:System.Type" />s at runtime from a list of candidates.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.ReflectionAccessor">
+            <summary>
+            Base type for reflection-based type/member access.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.Shim">
+            <summary>
+            Building block to provide statically-typed access to a <see cref="T:System.Type" /> that is dynamically loaded at runtime.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.TaskShim`1">
+            <summary>
+            Provides a shim for a compiler-generated type that behaves like a <see cref="T:System.Threading.Tasks.Task`1" />, but is not assignable to it. For example:
+            <code><![CDATA[AsyncTaskMethodBuilder<T>.AsyncStateMachineBox<T>]]></code>.
+            </summary>
+            <typeparam name="TResult">
+            The type of the result produced by the underlying task.
+            </typeparam>
+        </member>
+        <member name="M:Steeltoe.Common.DynamicTypeAccess.TaskShim`1.#ctor(System.Object)">
+            <summary>
+            Provides a shim for a compiler-generated type that behaves like a <see cref="T:System.Threading.Tasks.Task`1" />, but is not assignable to it. For example:
+            <code><![CDATA[AsyncTaskMethodBuilder<T>.AsyncStateMachineBox<T>]]></code>.
+            </summary>
+            <typeparam name="TResult">
+            The type of the result produced by the underlying task.
+            </typeparam>
+        </member>
+        <member name="T:Steeltoe.Common.DynamicTypeAccess.TypeAccessor">
+            <summary>
+            Provides reflection-based access to static members of a <see cref="T:System.Type" />.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.DynamicTypeAccess.TypeAccessor.#ctor(System.Type)">
+            <summary>
+            Provides reflection-based access to static members of a <see cref="T:System.Type" />.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.Extensions.ExceptionExtensions.UnwrapAll(System.Exception)">
+            <summary>
+            Unwraps a potential tree of nested exceptions, returning the deepest one. Exceptions of type <see cref="T:System.Reflection.TargetInvocationException" /> and
+            <see cref="T:System.AggregateException" /> with a single inner exception are unwrapped.
+            </summary>
+            <param name="exception">
+            The exception to unwrap.
+            </param>
+            <returns>
+            The deepest exception, or the original <paramref name="exception" /> is there's nothing to unwrap.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Common.Extensions.ExceptionExtensions.IsCancellation(System.Exception)">
+            <summary>
+            Determines whether the thrown exception results from incoming request cancellation.
+            </summary>
+            <param name="exception">
+            The caught exception to inspect.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Common.Extensions.ExceptionExtensions.IsHttpClientTimeout(System.Exception)">
+            <summary>
+            Determines whether the thrown exception results from an HTTP request timeout.
+            </summary>
+            <param name="exception">
+            The caught exception to inspect.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Common.Extensions.ServiceCollectionExtensions.AddApplicationInstanceInfo(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Registers <see cref="T:Steeltoe.Common.ApplicationInstanceInfo" /> for use with the options pattern. It is also registered as <see cref="T:Steeltoe.Common.IApplicationInstanceInfo" />
+            in the IoC container for easy access.
+            </summary>
+            <param name="services">
+            The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" /> to add services to.
+            </param>
+            <returns>
+            The incoming <paramref name="services" /> so that additional calls can be chained.
+            </returns>
+        </member>
+        <member name="T:Steeltoe.Common.HealthChecks.HealthCheckResult">
+            <summary>
+            The result of a health check.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.HealthChecks.HealthCheckResult.Status">
+            <summary>
+            Gets or sets the status of the health check.
+            </summary>
+            <remarks>
+            Used by the health middleware to determine the HTTP Status code.
+            </remarks>
+        </member>
+        <member name="P:Steeltoe.Common.HealthChecks.HealthCheckResult.Description">
+            <summary>
+            Gets or sets a description of the health check result.
+            </summary>
+            <remarks>
+            Currently only used on check failures.
+            </remarks>
+        </member>
+        <member name="P:Steeltoe.Common.HealthChecks.HealthCheckResult.Details">
+            <summary>
+            Gets details of the health check.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.HealthChecks.HealthStatus">
+            <summary>
+            Represents the reported status of a health check.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.HealthChecks.HealthStatus.Unknown">
+            <summary>
+            Indicates that the component is in an unknown state.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.HealthChecks.HealthStatus.Up">
+            <summary>
+            Indicates that the component is healthy.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.HealthChecks.HealthStatus.Warning">
+            <summary>
+            Indicates that the component is in a warning state.
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.HealthChecks.HealthStatus.OutOfService">
+            <summary>
+            Indicates that the component is under maintenance (planned downtime).
+            </summary>
+        </member>
+        <member name="F:Steeltoe.Common.HealthChecks.HealthStatus.Down">
+            <summary>
+            Indicates that the component is unhealthy, or an unhandled exception was thrown while executing the health check.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.HealthChecks.IHealthContributor">
+            <summary>
+            Implement this interface and add to DI to be included in health checks.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.HealthChecks.IHealthContributor.Id">
+            <summary>
+            Gets an identifier for the type of check being performed.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.HealthChecks.IHealthContributor.CheckHealthAsync(System.Threading.CancellationToken)">
+            <summary>
+            Performs a health check.
+            </summary>
+            <param name="cancellationToken">
+            The token to monitor for cancellation requests.
+            </param>
+            <returns>
+            The result of the health check, or <c>null</c> if this health check is currently disabled.
+            </returns>
+        </member>
+        <member name="T:Steeltoe.Common.IApplicationInstanceInfo">
+            <summary>
+            Provides information about the currently running application instance.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.IApplicationInstanceInfo.ApplicationName">
+            <summary>
+            Gets the name of this application.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.IApplicationTask">
+            <summary>
+            A runnable asynchronous task bundled with the assembly that can be executed on-demand.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.IApplicationTask.RunAsync(System.Threading.CancellationToken)">
+            <summary>
+            Executes this task asynchronously.
+            </summary>
+            <param name="cancellationToken">
+            The token to monitor for cancellation requests.
+            </param>
+        </member>
+        <member name="T:Steeltoe.Common.Json.JsonIgnoreEmptyCollectionAttribute">
+            <summary>
+            Indicates that a collection property should not be serialized if the collection is empty. Use
+            <see cref="M:Steeltoe.Common.Json.JsonSerializerOptionsExtensions.AddJsonIgnoreEmptyCollection(System.Text.Json.JsonSerializerOptions)" /> to register in <see cref="T:System.Text.Json.JsonSerializerOptions" />.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.Json.JsonSerializerOptionsExtensions.AddJsonIgnoreEmptyCollection(System.Text.Json.JsonSerializerOptions)">
+            <summary>
+            Registers a contract modifier in the specified <see cref="T:System.Text.Json.JsonSerializerOptions" /> that skips serialization of empty collections marked with
+            <see cref="T:Steeltoe.Common.Json.JsonIgnoreEmptyCollectionAttribute" />.
+            </summary>
+            <param name="options">
+            The JSON serializer options to configure.
+            </param>
+            <returns>
+            The incoming <paramref name="options" /> so that additional calls can be chained.
+            </returns>
+        </member>
+        <member name="M:Steeltoe.Common.Net.DomainNameResolver.ResolveHostAddress(System.String)">
+            <summary>
+            Get the first listed <see cref="F:System.Net.Sockets.AddressFamily.InterNetwork" /> for the hostname.
+            </summary>
+            <param name="hostName">
+            The hostname or address to use.
+            </param>
+            <returns>
+            A string representation of the IP Address, or <see langword="null" />.
+            </returns>
+        </member>
+        <member name="T:Steeltoe.Common.Net.InetOptions">
+            <summary>
+            Provides settings for resolving network interfaces.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.DefaultHostname">
+            <summary>
+            Gets or sets the default hostname. Default value: localhost.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.DefaultIPAddress">
+            <summary>
+            Gets or sets the default IP address. Default value: 127.0.0.1.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.IgnoredInterfaces">
+            <summary>
+            Gets or sets a comma-separated list of network interfaces to ignore.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.UseOnlySiteLocalInterfaces">
+            <summary>
+            Gets or sets a value indicating whether to use only site-local network interfaces.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.PreferredNetworks">
+            <summary>
+            Gets or sets a comma-separated list of preferred networks.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Net.InetOptions.SkipReverseDnsLookup">
+            <summary>
+            Gets or sets a value indicating whether to skip reverse DNS lookups.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Platform.IsContainerized">
+            <summary>
+            Gets a value indicating whether the application appears to be running in a container.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Platform.IsCloudFoundry">
+            <summary>
+            Gets a value indicating whether the platform is Cloud Foundry by checking if VCAP_APPLICATION has been set.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Platform.IsKubernetes">
+            <summary>
+            Gets a value indicating whether the platform is Kubernetes by checking if KUBERNETES_HOST has been set.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Common.Platform.IsCloudHosted">
+            <summary>
+            Gets a value indicating whether an app is running on a cloud provider. Currently supports Cloud Foundry and Kubernetes.
+            </summary>
+        </member>
+        <member name="T:Steeltoe.Common.SecurityUtilities">
+            <summary>
+            Helpers for compliance with security scans.
+            </summary>
+        </member>
+        <member name="M:Steeltoe.Common.SecurityUtilities.SanitizeInput(System.String)">
+            <summary>
+            Removes line breaks from text and HTML-encodes it. Useful for logging (potentially) user-entered data.
+            </summary>
+            <param name="text">
+            The text to sanitize.
+            </param>
+            <returns>
+            The HTML-encoded version of the original string, with line breaks removed.
+            </returns>
+        </member>
+        <member name="T:Steeltoe.Common.ServiceDescriptorExtensions">
+            <summary>
+            Provides a workaround for https://github.com/dotnet/runtime/issues/95789. This breaking change was patched in later .NET 8 versions, but users may
+            still be using an old version.
+            </summary>
+        </member>
+        <member name="T:Aspire.ConfigurationSchemaAttribute">
+            <summary>
+            Attribute used to automatically generate a JSON schema for a component's configuration.
+            </summary>
+        </member>
+        <member name="P:Aspire.ConfigurationSchemaAttribute.Path">
+            <summary>
+            The path corresponding to which config section <see cref="P:Aspire.ConfigurationSchemaAttribute.Type"/> binds to.
+            </summary>
+        </member>
+        <member name="P:Aspire.ConfigurationSchemaAttribute.Type">
+            <summary>
+            The type that is bound to the configuration. This type will be walked and generate a JSON schema for all the properties.
+            </summary>
+        </member>
+        <member name="P:Aspire.ConfigurationSchemaAttribute.ExclusionPaths">
+            <summary>
+            (optional) The config sections to exclude from the ConfigurationSchema. This is useful if there are properties you don't want to publicize in the config schema.
+            </summary>
+        </member>
+        <member name="T:Aspire.LoggingCategoriesAttribute">
+            <summary>
+            Provides information to describe the logging categories produced by a component.
+            </summary>
+        </member>
+        <member name="P:Aspire.LoggingCategoriesAttribute.Categories">
+            <summary>
+            The list of log categories produced by the component. These categories will show up under the Logging:LogLevel section in appsettings.json.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Steeltoe.Configuration.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="M:Steeltoe.Configuration.ConfigurationProviderEnumerationExtensions.EnumerateProviders(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Enumerates all configuration providers, scanning through any <see cref="T:Steeltoe.Configuration.CompositeConfigurationProvider" /> and
+            <see cref="T:Microsoft.Extensions.Configuration.ChainedConfigurationProvider" /> providers.
+            </summary>
+            <param name="configuration">
+            The configuration to search in.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Configuration.ConfigurationProviderEnumerationExtensions.EnumerateProviders``1(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Enumerates all configuration providers of the specified type, scanning through any <see cref="T:Steeltoe.Configuration.CompositeConfigurationProvider" /> and
+            <see cref="T:Microsoft.Extensions.Configuration.ChainedConfigurationProvider" /> providers.
+            </summary>
+            <typeparam name="TProvider">
+            The type of configuration provider to enumerate.
+            </typeparam>
+            <param name="configuration">
+            The configuration to search in.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Configuration.ConfigurationProviderEnumerationExtensions.EnumerateProviders(Microsoft.Extensions.Configuration.IConfiguration,System.Predicate{Microsoft.Extensions.Configuration.IConfigurationProvider})">
+            <summary>
+            Enumerates all configuration providers that match the specified predicate, scanning through any <see cref="T:Steeltoe.Configuration.CompositeConfigurationProvider" /> and
+            <see cref="T:Microsoft.Extensions.Configuration.ChainedConfigurationProvider" /> providers.
+            </summary>
+            <param name="configuration">
+            The configuration to search in.
+            </param>
+            <param name="predicate">
+            The provider filter condition.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Configuration.ConfigurationSourceEnumerationExtensions.EnumerateSources(Microsoft.Extensions.Configuration.IConfigurationBuilder)">
+            <summary>
+            Enumerates all configuration sources, scanning through any <see cref="T:Steeltoe.Configuration.ICompositeConfigurationSource" /> sources.
+            </summary>
+            <param name="builder">
+            The configuration builder to search in.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Configuration.ConfigurationSourceEnumerationExtensions.EnumerateSources``1(Microsoft.Extensions.Configuration.IConfigurationBuilder)">
+            <summary>
+            Enumerates all configuration sources of the specified type, scanning through any <see cref="T:Steeltoe.Configuration.ICompositeConfigurationSource" /> sources.
+            </summary>
+            <typeparam name="TSource">
+            The type of configuration source to enumerate.
+            </typeparam>
+            <param name="builder">
+            The configuration builder to search in.
+            </param>
+        </member>
+        <member name="M:Steeltoe.Configuration.ConfigurationSourceEnumerationExtensions.EnumerateSources(Microsoft.Extensions.Configuration.IConfigurationBuilder,System.Predicate{Microsoft.Extensions.Configuration.IConfigurationSource})">
+            <summary>
+            Enumerates all configuration sources that match the specified predicate, scanning through any <see cref="T:Steeltoe.Configuration.ICompositeConfigurationSource" /> sources.
+            </summary>
+            <param name="builder">
+            The configuration builder to search in.
+            </param>
+            <param name="predicate">
+            The source filter condition.
+            </param>
+        </member>
+        <member name="T:Steeltoe.Configuration.ICompositeConfigurationSource">
+            <summary>
+            Represents a configuration source that is composed of multiple other configuration sources.
+            </summary>
+        </member>
+        <member name="P:Steeltoe.Configuration.ICompositeConfigurationSource.Sources">
+            <summary>
+            Gets the sources that are owned by this composite source.
+            </summary>
+        </member>
+    </members>
+</doc>

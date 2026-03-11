@@ -1,0 +1,6 @@
+{
+  "orders": {
+    "cacheSeconds": 30,
+    "pageSize": 100
+  }
+}

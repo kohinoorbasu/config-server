@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Steeltoe.Configuration.Placeholder</id>
+    <version>4.0.0</version>
+    <authors>Broadcom</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>PackageIcon.png</icon>
+    <readme>PackageReadme.md</readme>
+    <projectUrl>https://steeltoe.io/</projectUrl>
+    <description>Configuration provider for resolving property placeholders in configuration values.</description>
+    <releaseNotes>See https://github.com/SteeltoeOSS/Steeltoe/releases.</releaseNotes>
+    <tags>configuration ConfigurationProvider placeholders Spring Boot</tags>
+    <repository type="git" url="https://github.com/SteeltoeOSS/Steeltoe" commit="679876eeaedcf58302f82430426c76bec953533a" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Steeltoe.Common" version="4.0.0" exclude="Build,Analyzers" />
+        <dependency id="Steeltoe.Configuration.Abstractions" version="4.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,33 @@
+{
+  "Serilog": {
+    "Using": [ "Serilog.Sinks.Console" ],
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.AspNetCore": "Warning",
+        "System": "Warning"
+      }
+    },
+    "Enrich": [ "FromLogContext" ],
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "outputTemplate": "[{Timestamp:HH:mm:ss} {Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}"
+        }
+      }
+    ]
+  },
+  "shared": {
+    "featureFlag": false,
+    "logLevel": "Information"
+  },
+  "serviceUrls": {
+    "catalog": "https://catalog.internal"
+  },
+  "authentication": {
+      "authority": "https://sts.windows.net/dfe641e0-3931-4fc2-b273-f06b3dcd8abe/",
+      "audience": "api://64a85221-42d3-4756-a609-7b4362b55bd6"
+  } 
+}

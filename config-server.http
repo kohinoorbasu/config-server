@@ -1,0 +1,11 @@
+@config_server_HostAddress = http://localhost:5027
+
+GET {{config_server_HostAddress}}/orderservice/dev
+Accept: application/json
+
+###
+
+GET {{config_server_HostAddress}}/orderservice/dev/main
+Accept: application/json
+
+###
