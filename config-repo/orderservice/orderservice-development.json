@@ -1,5 +1,10 @@
 {
   "orders": {
     "cacheSeconds": 5
+  },
+  "ServiceBus": {
+    "ConnectionString": "Endpoint=sb://sb-home-25.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=aBYundbMHmm/bJzxaIE42cJiWxfLVDLiQ+ASbJA2wdI=",
+    "QueueName": "sb-home-25-topic-01",
+    "SubscriptionName": "sbsub-home-25"
   }
 }
